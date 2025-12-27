@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* NOTE CARD */
+.note {
+  background: white;
+  padding: 22px;
+  width: 330px;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+  position: absolute;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.note h4 {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.note p {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* MAIN */
+h1 {
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+button {
+  background: black;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* HUG MESSAGE */
+.hug {
+  margin-top: 20px;
+  font-size: 15px;
+  color: #555;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* FLOATING HEARTS */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 6s linear forwards;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0.7; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+  animation: fadeSlide 1.5s ease forwards;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="note" id="note">
+    <h4>TO AJENG:</h4>
+    <p id="typedText"></p>
+  </div>
+
+  <h1>Happy Birthday</h1>
+  <button onclick="startSurprise()">Send a Hug</button>
+
+  <div class="hug" id="hugText">🤍 A hug has been sent — quietly, sincerely.</div>
+</div>
+
+<!-- SOFT MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_6e3b6c3b6d.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = `Wishing you a day filled with soft light,
+quiet moments, and big dreams.
+May this year be your most beautiful design yet.
+
+Happy Birthday!`;
+
+let index = 0;
+
+function typeText() {
+  if (index < message.length) {
+    document.getElementById("typedText").innerHTML +=
+      message.charAt(index).replace("\n","<br>");
+    index++;
+    setTimeout(typeText, 40);
+  }
+}
+
+function startSurprise() {
+  // reveal note
+  const note = document.getElementById("note");
+  note.classList.add("reveal");
+
+  // start typing
+  typeText();
+
+  // show hug
+  document.getElementById("hugText").style.opacity = 1;
+
+  // play music
+  document.getElementById("music").play();
+
+  // hearts
+  setInterval(createHeart, 400);
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "🤍" : "✨";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
